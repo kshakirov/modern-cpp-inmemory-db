@@ -89,19 +89,12 @@ auto     union_tables(const Table<LeftCols...>& l_table, const Table<RightCols..
 
   
   template for (const auto i : std::views::iota(0uz, l_size)){
-    
     auto& v1 = std::get<i>(result.columns).column;
-    
-    auto& v2  = std::get<i>(r_table.columns).column;
-    using V1 = std::remove_reference_t<decltype(v1)>;
-    using V2 = std::remove_reference_t<decltype(v2)>;
-    if constexpr (std::is_same_v<typename V1::value_type, typename V2::value_type>) {
-      v1.insert(v1.begin(),v2.begin(),v2.end());
-    // типы совпадают
-    }else{
-      static_assert(false, "both columns must be of the same type");
+    for ( size_t y = indices_to_remove.size() ; y > 0;  y--){
+      cout << "removing line : " << indices_to_remove.at(y - 1) << "for columnn  " << i<<  endl;
+      v1.erase(v1.begin() + indices_to_remove.at(y - 1));
     }
-
+    
    }
     
   return result;
