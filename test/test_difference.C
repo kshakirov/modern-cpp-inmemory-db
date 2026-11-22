@@ -43,33 +43,49 @@ auto     union_tables(const Table<LeftCols...>& l_table, const Table<RightCols..
     std::get<i>(result.columns).column = std::get<i>(l_table.columns).column;
    }
 
+  std::vector<std::set<size_t>> indices;
   for (int y = 0; y < std::get<0>(result.columns).column.size();y ++){
-    std::vector<std::set<size_t>> indices;
+   
     template for (const auto i : std::views::iota(0uz, l_size)){
+
       auto& v1 = std::get<i>(result.columns).column;
       auto& v2  = std::get<i>(r_table.columns).column;
       auto value = v1.at(y);
       std::set<size_t> ixs;
       for (size_t i = 0; i < v2.size(); ++i) {
-	if (v2[i] == value) ixs.insert(i);
+	if (v2[i] == value) {
+	  ixs.insert(i);
+	  cout << "value " << value << endl;
+	}
       }
       indices.push_back(ixs);
-    }
+      }
+  }
 
-    auto& s_i = indices.at(0);
-    for (int k = 1; k < indices.size(); k++){
-      
-      std::set_intersection(indices.at(k).begin(), indices.at(k).end(),
+  cout << "size of " << indices.size() << endl;
+  std::set<size_t> empty_result;
+  std::vector<size_t> indices_to_remove;
+  for (int k = 0; k < indices.size(); k += l_size){
+    auto& s_i = indices.at(k);
+    for (int l =0; l < l_size; l++){
+      empty_result.clear();
+      std::set_intersection(indices.at(k + l).begin(), indices.at(k + l).end(),
 			    s_i.begin(), s_i.end(),
-			    std::inserter(s_i, s_i.begin()));
+			    std::inserter(empty_result, empty_result.begin()));
+    s_i = empty_result; //copy
     }
     if(s_i.size() > 0){
-      std::cout << "Now we have indices"<< std::endl;
+      indices_to_remove.push_back(k / l_size);
     }
-    else{ std::cout << "we dont  have indices"<< std::endl;
-    }
-
   }
+  if(indices_to_remove.size() > 0){
+    std::cout << "Now we have indices " << indices_to_remove.size()<< std::endl;
+   
+  }
+  else{ std::cout << "we dont  have indices"<< std::endl;
+  }
+
+  
 
   
   template for (const auto i : std::views::iota(0uz, l_size)){
@@ -112,21 +128,20 @@ int main(void){
   cout << "Working with difference" <<endl;
   Table<Column<"name", std::string>, Column<"id", int>> l_table;
   Table<Column<"name", std::string>, Column<"id", int>> r_table;
-  Table<Column<"name", std::string>, Column<"id", int>, Column<"age", int>> wrong_table_size;
-  Table<Column<"name", std::string>, Column<"id", std::string>> wrong_table_type;
+
   l_table.insert_row("Jenia", 1);
   l_table.insert_row("Kirill", 2);
+  l_table.insert_row("Sveta", 3);
   r_table.insert_row("Kirill", 2);
   r_table.insert_row("Straustroup", 4);
-  wrong_table_size.insert_row("Petya",5,27);
-  wrong_table_type.insert_row("no name", "6");
+  r_table.insert_row("Sveta", 3);
+
   
   //  DifferenceD1(l_table,wrong_table);
-  auto united_tables_of_me = DifferenceD1(l_table,r_table);
-  
-  assert(united_tables_of_me.size() == 2);
-  cout << "size "<<  std::get<0>(united_tables_of_me.columns).column.size() << endl;
-  assert(std::get<0>(united_tables_of_me.columns).column.size()==4);
+  auto diffed_tables = DifferenceD1(l_table,r_table);
+
+  assert(std::get<0>(diffed_tables.columns).column.size()==1);
+ 
 
 
   //   auto wrongly_united_tables = DifferenceD1(l_table, wrong_table_size);
