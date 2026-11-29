@@ -1,0 +1,98 @@
+#pragma once
+#include <tuple>
+#include <ranges>
+#include "../../lib/lattice_storage/lattice_storage.hpp"
+#include <set>
+
+
+
+
+
+
+// 2 tables for each
+
+template <typename ... LeftCols, typename... RightCols>
+auto     difference_tables(const Table<LeftCols...>& l_table, const Table<RightCols...>& r_table){
+
+  const auto l_size = std::tuple_size_v<decltype(l_table.columns)>;
+  const auto  r_size = std::tuple_size_v<decltype(r_table.columns)>;
+  if constexpr (l_size == r_size){
+  }else {
+    static_assert(false, "columns numbers  must match");
+  }
+  template for (const auto i : std::views::iota(0uz,l_size)){
+
+    constexpr auto l_name = std::get<i>(l_table.columns).columnName();
+    constexpr auto r_name = std::get<i>(r_table.columns).columnName();
+
+    if constexpr (l_name == r_name){
+    }else{
+      static_assert(false, "both columns must be of the same type");
+    }
+  }
+
+  Table<LeftCols...> result ;
+  result.columns = l_table.columns;
+  template for (const auto i : std::views::iota(0uz, l_size)){
+    std::get<i>(result.columns).column = std::get<i>(l_table.columns).column;
+   }
+
+  std::vector<std::set<size_t>> indices;
+  for (int y = 0; y < std::get<0>(result.columns).column.size();y ++){
+   
+    template for (const auto i : std::views::iota(0uz, l_size)){
+
+      auto& v1 = std::get<i>(result.columns).column;
+      auto& v2  = std::get<i>(r_table.columns).column;
+      auto value = v1.at(y);
+      std::set<size_t> ixs;
+      for (size_t i = 0; i < v2.size(); ++i) {
+	if (v2[i] == value) {
+	  ixs.insert(i);
+	}
+      }
+      indices.push_back(ixs);
+      }
+  }
+
+  std::set<size_t> empty_result;
+  std::vector<size_t> indices_to_remove;
+  for (int k = 0; k < indices.size(); k += l_size){
+    auto& s_i = indices.at(k);
+    for (int l =0; l < l_size; l++){
+      empty_result.clear();
+      std::set_intersection(indices.at(k + l).begin(), indices.at(k + l).end(),
+			    s_i.begin(), s_i.end(),
+			    std::inserter(empty_result, empty_result.begin()));
+    s_i = empty_result; //copy
+    }
+    if(s_i.size() > 0){
+      indices_to_remove.push_back(k / l_size);
+    }
+  }
+
+  
+
+  
+  template for (const auto i : std::views::iota(0uz, l_size)){
+    auto& v1 = std::get<i>(result.columns).column;
+    for ( size_t y = indices_to_remove.size() ; y > 0;  y--){
+      v1.erase(v1.begin() + indices_to_remove.at(y - 1));
+    }
+    
+   }
+    
+  return result;
+}
+//base case one table  table left the template function
+template <typename SingleTable>
+auto DifferenceD1(const SingleTable& table){
+  return  table;
+}
+
+//recurction
+template <typename Head, typename ...Rest>
+auto DifferenceD1(const Head& head, const Rest&... tail){
+  auto tail_unioned = DifferenceD1(tail...) ;
+  return difference_tables(head, tail_unioned);
+}

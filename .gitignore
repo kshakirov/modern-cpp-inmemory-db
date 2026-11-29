@@ -26,6 +26,10 @@ dist/
 # JetBrains IDE
 .idea/
 
+# KDevelop
+.kdev4/
+*.kdev4
+
 # Unit test reports
 TEST*.xml
 
