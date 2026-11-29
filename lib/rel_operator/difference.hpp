@@ -1,7 +1,8 @@
+#pragma once
 #include <iostream>
 #include <tuple>
 #include <ranges>
-
+#include "../../lib/lattice_storage/lattice_storage.hpp"
 #include <set>
 
 using std::cout;
