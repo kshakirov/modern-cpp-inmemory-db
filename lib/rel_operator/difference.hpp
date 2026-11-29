@@ -15,7 +15,7 @@ using std::endl;
 // 2 tables for each
 
 template <typename ... LeftCols, typename... RightCols>
-auto     union_tables(const Table<LeftCols...>& l_table, const Table<RightCols...>& r_table){
+auto     difference_tables(const Table<LeftCols...>& l_table, const Table<RightCols...>& r_table){
 
   const auto l_size = std::tuple_size_v<decltype(l_table.columns)>;
   const auto  r_size = std::tuple_size_v<decltype(r_table.columns)>;
@@ -110,5 +110,5 @@ auto DifferenceD1(const SingleTable& table){
 template <typename Head, typename ...Rest>
 auto DifferenceD1(const Head& head, const Rest&... tail){
   auto tail_unioned = DifferenceD1(tail...) ;
-  return union_tables(head, tail_unioned);
+  return difference_tables(head, tail_unioned);
 }

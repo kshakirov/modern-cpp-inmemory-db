@@ -3,7 +3,7 @@
 #include <iostream>
 #include <tuple>
 #include <ranges>
-
+#include "../../lib/lattice_storage/lattice_storage.hpp"
 //using namespace  std;
 
 using std::string;
