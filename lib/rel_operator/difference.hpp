@@ -1,12 +1,9 @@
 #pragma once
-#include <iostream>
 #include <tuple>
 #include <ranges>
 #include "../../lib/lattice_storage/lattice_storage.hpp"
 #include <set>
 
-using std::cout;
-using std::endl;
 
 
 
@@ -20,8 +17,6 @@ auto     difference_tables(const Table<LeftCols...>& l_table, const Table<RightC
   const auto l_size = std::tuple_size_v<decltype(l_table.columns)>;
   const auto  r_size = std::tuple_size_v<decltype(r_table.columns)>;
   if constexpr (l_size == r_size){
-    cout<<"Table columns numbers do not  match, quitting " <<endl;
-    //    exit(1);
   }else {
     static_assert(false, "columns numbers  must match");
   }
@@ -31,8 +26,6 @@ auto     difference_tables(const Table<LeftCols...>& l_table, const Table<RightC
     constexpr auto r_name = std::get<i>(r_table.columns).columnName();
 
     if constexpr (l_name == r_name){
-      cout<<"Table columns names   match, quitting " <<endl;
-      //exit(1);
     }else{
       static_assert(false, "both columns must be of the same type");
     }
@@ -56,14 +49,12 @@ auto     difference_tables(const Table<LeftCols...>& l_table, const Table<RightC
       for (size_t i = 0; i < v2.size(); ++i) {
 	if (v2[i] == value) {
 	  ixs.insert(i);
-	  cout << "value " << value << endl;
 	}
       }
       indices.push_back(ixs);
       }
   }
 
-  cout << "size of " << indices.size() << endl;
   std::set<size_t> empty_result;
   std::vector<size_t> indices_to_remove;
   for (int k = 0; k < indices.size(); k += l_size){
@@ -79,12 +70,6 @@ auto     difference_tables(const Table<LeftCols...>& l_table, const Table<RightC
       indices_to_remove.push_back(k / l_size);
     }
   }
-  if(indices_to_remove.size() > 0){
-    std::cout << "Now we have indices " << indices_to_remove.size()<< std::endl;
-   
-  }
-  else{ std::cout << "we dont  have indices"<< std::endl;
-  }
 
   
 
@@ -92,7 +77,6 @@ auto     difference_tables(const Table<LeftCols...>& l_table, const Table<RightC
   template for (const auto i : std::views::iota(0uz, l_size)){
     auto& v1 = std::get<i>(result.columns).column;
     for ( size_t y = indices_to_remove.size() ; y > 0;  y--){
-      cout << "removing line : " << indices_to_remove.at(y - 1) << "for columnn  " << i<<  endl;
       v1.erase(v1.begin() + indices_to_remove.at(y - 1));
     }
     

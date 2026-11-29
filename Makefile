@@ -26,3 +26,7 @@ test_union:
 
 test_difference:
 	$(GCC) test/test_difference.C -o test/test_difference $(FLAGS)
+
+.PHONY: test
+
+test: test_select_indices test_projection test_cartesian test_union test_difference

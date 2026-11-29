@@ -1,14 +1,11 @@
 #pragma once
 
-#include <iostream>
 #include <tuple>
 #include <ranges>
 #include "../../lib/lattice_storage/lattice_storage.hpp"
 //using namespace  std;
 
 using std::string;
-using std::cout;
-using std::endl;
 
 
 
@@ -20,7 +17,6 @@ auto join_two_tables(const Table<LeftCols...>& t1,
                      const Table<RightCols...>& t2) {
   Table<LeftCols..., RightCols...> result;
   // Склеиваем кортежи с колонками в новый tuple
-  cout << "Joining columns" << endl;
   //lresult.columns = std::tuple_cat(t1.columns, t2.columns);
   
   const size_t i_size = std::tuple_size_v<decltype(t1.columns)>;
@@ -28,11 +24,9 @@ auto join_two_tables(const Table<LeftCols...>& t1,
   template for (const auto i : std::views::iota(0uz, std::tuple_size_v<decltype(t1.columns)>)) {
     auto& t1_copy = std::get<i>(result.columns).column;
     for (auto v : (std::get<i>(t1.columns)).column){
-      cout <<"External cycle " <<v << endl;
       template for (const auto j : std::views::iota(0uz, std::tuple_size_v<decltype(t2.columns)>)) {
 	auto& t2_copy = std::get<i_size + j>(result.columns).column;
       for (auto w : (std::get<j>(t2.columns)).column){
-	cout <<"Internal cycle adding v = " << v<< " w = " << w << endl;
 	if(i==0){
 	  t2_copy.push_back(w);
 	}

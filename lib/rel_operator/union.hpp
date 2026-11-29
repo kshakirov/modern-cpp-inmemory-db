@@ -1,12 +1,9 @@
 #pragma once
-#include <iostream>
 #include <tuple>
 #include <ranges>
 #include "../../lib/lattice_storage/lattice_storage.hpp"
 
 
-using std::cout;
-using std::endl;
 
 
 
@@ -20,8 +17,6 @@ auto     union_tables(const Table<LeftCols...>& l_table, const Table<RightCols..
   const auto l_size = std::tuple_size_v<decltype(l_table.columns)>;
   const auto  r_size = std::tuple_size_v<decltype(r_table.columns)>;
   if constexpr (l_size == r_size){
-    cout<<"Table columns numbers do not  match, quitting " <<endl;
-    //    exit(1);
   }else {
     static_assert(false, "columns numbers  must match");
   }
@@ -31,8 +26,6 @@ auto     union_tables(const Table<LeftCols...>& l_table, const Table<RightCols..
     constexpr bool name_matches = ((RightCols::columnName() == l_name) || ...);
 
     if constexpr (name_matches){
-      cout<<"Table columns names   match, quitting " <<endl;
-      //exit(1);
     }else{
       static_assert(false, "both columns must be of the same type");
     }
