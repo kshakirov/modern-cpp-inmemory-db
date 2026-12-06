@@ -27,6 +27,15 @@ test_union:
 test_difference:
 	$(GCC) test/test_difference.C -o test/test_difference $(FLAGS)
 
+
+test_count:
+	$(GCC) test/aggregation/test_count.C -o test/aggregation/test_count $(FLAGS)
+
+test_sum:
+	$(GCC) test/aggregation/test_sum.C -o test/aggregation/test_sum $(FLAGS)
+
+
+
 .PHONY: test
 
 test: test_select_indices test_projection test_cartesian test_union test_difference
