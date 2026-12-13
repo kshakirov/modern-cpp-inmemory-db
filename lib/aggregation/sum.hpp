@@ -14,5 +14,5 @@ T Sum(Table<Cols...>const& table){
   const auto& col = column.column;
   
   
-  return std::reduce(col.begin(),col.end(),0);
+  return std::reduce(col.begin(),col.end(),T{});
 }

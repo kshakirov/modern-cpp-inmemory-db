@@ -1,5 +1,5 @@
 GCC=g++-16
-FLAGS=-std=c++26
+FLAGS=-std=c++26  -O2 -pthread
 #FLAGS=-std=c++26 -fmodules-ts
 
 all:
