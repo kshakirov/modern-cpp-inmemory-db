@@ -20,6 +20,8 @@
   - [C++26](Cxx26)
   - [Tests and Verification](Tests-and-Verification)
   - [Physical Algorithms](Physical-Algorithms)
+- [Experiments and Benchmarks](Experiments)
+  - [Scalar Aggregations: First Benchmark](Scalar-Aggregations-First-Benchmark)
 - [Development](Development)
   - [Current Status](Current-Status)
   - [v0.1.0 Readiness](Release-v0.1.0)
