@@ -57,7 +57,10 @@ struct Column {
 
 
 
-
+template <typename  T>
+concept Summable = requires (T a,T b) {
+  { a + b} -> std::convertible_to<T>;
+};
 
 
 template <FixedString TargetName, typename  T>

@@ -34,6 +34,9 @@ test_count:
 test_sum:
 	$(GCC) test/aggregation/test_sum.C -o test/aggregation/test_sum $(FLAGS)
 
+test_avg:
+	$(GCC) test/aggregation/test_average.C -o test/aggregation/test_average $(FLAGS)
+
 
 
 .PHONY: test
