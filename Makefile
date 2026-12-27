@@ -37,6 +37,9 @@ test_sum:
 test_avg:
 	$(GCC) test/aggregation/test_average.C -o test/aggregation/test_average $(FLAGS)
 
+test_batch:
+	$(GCC) test/batch/test_select.C -o test/batch/test_select $(FLAGS)
+
 
 
 .PHONY: test
